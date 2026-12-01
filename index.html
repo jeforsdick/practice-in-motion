@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PracticeForward | Coaching workspace</title><style>
+:root{
+  --bg:#f6f8fb;
+  --surface:#ffffff;
+  --surface-soft:#f9fbfd;
+  --ink:#111827;
+  --ink-soft:#3b4656;
+  --muted:#64748b;
+  --line:#d7e0ea;
+  --line-strong:#c3cfdd;
+  --navy:#3f6481;
+  --navy-dark:#2f4f68;
+  --blue:#5a85ab;
+  --blue-soft:#dbe7f1;
+  --blue-pale:#eef4f8;
+  --focus:rgba(90,133,171,.18);
+  --shadow:0 14px 34px rgba(17,24,39,.06);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+header{
+  background:var(--surface);
+  color:var(--ink);
+  padding:20px 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(17,24,39,.02);
+}
+header h1{
+  margin:0;
+  font-size:28px;
+  letter-spacing:-.03em;
+  font-weight:750;
+}
+header small{
+  display:block;
+  margin-top:2px;
+  color:var(--muted);
+  font-size:13px;
+  letter-spacing:.02em;
+}
+.shell{
+  display:grid;
+  grid-template-columns:280px minmax(0,1fr);
+  max-width:1480px;
+  margin:0 auto;
+  min-height:calc(100vh - 82px);
+}
+aside{
+  padding:28px 18px;
+  border-right:1px solid var(--line);
+  background:var(--surface);
+}
+aside h3{
+  margin:0 0 10px;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  color:var(--muted);
+  padding-left:12px;
+}
+nav button{
+  display:block;
+  text-align:left;
+  width:100%;
+  margin:6px 0;
+  padding:12px 14px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--ink-soft);
+  border-radius:12px;
+  font-size:14px;
+  font-weight:600;
+  transition:all .18s ease;
+}
+nav button:hover{
+  background:var(--blue-pale);
+  border-color:var(--line);
+  color:var(--navy-dark);
+}
+nav button.active{
+  background:var(--blue-pale);
+  color:var(--navy-dark);
+  border-color:#cfdceb;
+  box-shadow:inset 0 0 0 1px rgba(63,100,129,.04);
+}
+main{
+  padding:40px;
+  max-width:1160px;
+  width:100%;
+}
+h2{
+  font-size:32px;
+  line-height:1.15;
+  letter-spacing:-.04em;
+  margin:6px 0 10px;
+  color:var(--ink);
+}
+h3{
+  margin:0 0 8px;
+  font-size:21px;
+  line-height:1.25;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+p{color:var(--ink-soft);margin:0 0 10px}
+.eyebrow{
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--navy);
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:24px;
+  margin:18px 0;
+  box-shadow:var(--shadow);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.tile{
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+.tile strong{
+  display:block;
+  color:var(--navy-dark);
+  font-size:15px;
+  margin-bottom:2px;
+}
+.tile p{margin:0;font-size:13px;color:var(--muted)}
+label{
+  display:block;
+  font-weight:700;
+  color:var(--ink);
+  margin:14px 0 7px;
+}
+input:not([type=checkbox]),textarea,select{
+  width:100%;
+  padding:11px 13px;
+  border:1px solid var(--line-strong);
+  border-radius:12px;
+  background:#fff;
+  font:inherit;
+  color:var(--ink);
+  outline:none;
+  transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+input:not([type=checkbox]):focus,textarea:focus,select:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 4px var(--focus);
+}
+textarea{
+  min-height:92px;
+  resize:vertical;
+}
+button{cursor:pointer;font:inherit}
+button.primary{
+  background:var(--navy);
+  color:white;
+  border:1px solid var(--navy);
+  border-radius:12px;
+  padding:11px 18px;
+  font-weight:700;
+  box-shadow:0 8px 18px rgba(63,100,129,.16);
+  transition:all .18s ease;
+}
+button.primary:hover{background:var(--navy-dark);border-color:var(--navy-dark)}
+button.secondary{
+  background:#fff;
+  border:1px solid var(--line-strong);
+  color:var(--ink);
+  padding:10px 15px;
+  border-radius:12px;
+  font-weight:650;
+  transition:all .18s ease;
+}
+button.secondary:hover{background:var(--surface-soft);border-color:#b3c2d4}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:24px;
+}
+.tag{
+  display:inline-block;
+  border:1px solid #c7d6e5;
+  color:var(--navy-dark);
+  background:var(--blue-pale);
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:12px;
+  font-weight:700;
+}
+.notice{
+  background:var(--blue-pale);
+  border:1px solid #d3e0ec;
+  border-left:5px solid var(--blue);
+  border-radius:14px;
+  padding:14px 16px;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+.check{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-weight:600;
+  margin:8px 0;
+}
+.check input{margin-top:6px;accent-color:var(--navy)}
+.bar{
+  height:7px;
+  background:#e8eef5;
+  border-radius:999px;
+  overflow:hidden;
+  margin:14px 12px 10px;
+}
+.bar span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--navy),var(--blue));
+}
+.metric{
+  display:grid;
+  grid-template-columns:1fr 170px;
+  gap:18px;
+  align-items:start;
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+}
+.metric p{font-size:13px;margin:4px 0;color:var(--muted)}
+.metric textarea{min-height:58px}
+.metric:last-child{border:0}
+a{color:var(--navy);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+.table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  overflow:hidden;
+}
+.table th,.table td{
+  text-align:left;
+  padding:11px 10px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+.table th{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:700;
+  text-transform:none;
+}
+.pill{
+  font-size:12px;
+  color:var(--navy-dark);
+  background:var(--blue-pale);
+  border:1px solid #d2deea;
+  border-radius:999px;
+  padding:6px 10px;
+  font-weight:700;
+}
+.empty{padding:15px;color:var(--muted)}
+hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+::placeholder{color:#9aa7b8}
+@media(max-width:900px){
+  .shell{grid-template-columns:240px minmax(0,1fr)}
+  main{padding:28px}
+}
+@media(max-width:760px){
+  header{padding:16px 18px;align-items:flex-start;flex-direction:column}
+  .shell{display:block}
+  aside{border-right:0;border-bottom:1px solid var(--line);padding:12px}
+  aside h3,.bar{display:none}
+  nav{display:flex;gap:6px;overflow:auto;padding-bottom:4px}
+  nav button{white-space:nowrap;width:auto;margin:0}
+  main{padding:22px}
+  .grid{grid-template-columns:1fr}
+  .metric{grid-template-columns:1fr}
+  h2{font-size:28px}
+}
+@media print{
+  header,aside,.actions,.noprint{display:none!important}
+  .shell{display:block}
+  main{padding:0}
+  .card,.tile{break-inside:avoid;box-shadow:none}
+  .card{border:1px solid #d9dee6;padding:10px}
+  body{background:white}
+}
+</style></head><body><header><div><h1>PracticeForward</h1><small>Assess · Match · Support · Sustain</small></div><span class="pill">Research-informed prototype / v0.1</span></header><div class="shell"><aside><h3>Coaching workspace</h3><nav id="nav"></nav><div class="bar"><span id="progress"></span></div><p style="font-size:12px;padding:0 12px">Use fictional or de-identified information only. Nothing is transmitted to a server.</p><button class="secondary" style="margin:12px" onclick="reset()">Reset workspace</button></aside><main id="main"></main></div><script>
+const steps=['Overview','Context & goals','Implementation determinants','Match supports','Action plan','Implementation outcomes','Review & sustain','Export & research'];
+const barriers=[['Knowledge','Does the practitioner understand the practice and its purpose?',['Explanation','Examples and nonexamples','Brief instruction']],['Skill','Can the practitioner demonstrate the practice independently?',['Modeling','Behavioral rehearsal','Behavioral skills training']],['Cues & routines','Are cues available at the moment the practice is needed?',['Visual cues','Checklists','Electronic reminders','In-context prompting']],['Consequences','What follows implementation? Is feedback available?',['Supportive feedback','Graphical performance feedback','Self-monitoring']],['Response effort','Does the practice compete with other demands?',['Simplify materials','Environmental arrangement','Workflow redesign']],['Beliefs & confidence','How does the practitioner view effectiveness and their own capability?',['Collaborative data review','Graduated practice','Small-scale trial']],['Contextual fit','Does the practice fit routines, resources and needs?',['Collaborative adaptation','Prepare materials','Revise implementation plan']],['Organizational support','Are staffing, leadership and policies supportive?',['Leadership consultation','Resource allocation','Systems coaching']],['Social environment','Do colleagues share expectations and responsibilities?',['Team facilitation','Role clarification','Peer coaching']]];
+const metrics=[['Acceptability','Do intended users find the practice agreeable?','Practitioner feedback'],['Adoption','Have intended users initiated the practice?','Number initiating / number eligible'],['Appropriateness','Is the practice perceived as relevant and compatible?','Contextual fit interview'],['Feasibility','Can it be carried out in this setting?','Time, resources, observed barriers'],['Fidelity','Is the practice delivered as intended?','Completed applicable steps / opportunities'],['Implementation cost','What resources are required?','Actual time and monetary cost'],['Penetration','How widely is the practice integrated?','Users or settings implementing / eligible'],['Sustainability','Is the practice maintained over time?','Repeated maintenance observations']];
+let s={level:'Individual',barriers:{},strategies:[],metrics:{},records:[],step:0};const main=document.getElementById('main');const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function set(k,v){s[k]=v}function field(k,label,placeholder='',type='textarea'){return `<label for="${k}">${label}</label>${type==='textarea'?`<textarea id="${k}" placeholder="${esc(placeholder)}" oninput="set('${k}',this.value)">${esc(s[k])}</textarea>`:`<input id="${k}" type="${type}" value="${esc(s[k])}" placeholder="${esc(placeholder)}" oninput="set('${k}',this.value)">`}`};function select(k,label,options){return `<label for="${k}">${label}</label><select id="${k}" onchange="set('${k}',this.value)">${options.map(o=>`<option ${s[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`}function go(i){s.step=i;render();window.scrollTo(0,0)}function reset(){if(confirm('Clear this workspace?')){s={level:'Individual',barriers:{},strategies:[],metrics:{},records:[],step:0};render()}}function toggleBarrier(i,v){s.barriers[i]??={};s.barriers[i].selected=v;render()}function bnote(i,v){s.barriers[i]??={};s.barriers[i].note=v}function toggleStrategy(v,checked){s.strategies=checked?[...new Set([...s.strategies,v])]:s.strategies.filter(x=>x!==v)}function metric(i,k,v){s.metrics[i]??={};s.metrics[i][k]=v}function addRecord(){s.records.push({date:s.date||'',fidelity:s.fidelity||'',outcome:s.outcome||'',coach:s.coach||''});['date','fidelity','outcome','coach'].forEach(k=>delete s[k]);render()}function download(){const blob=new Blob([JSON.stringify(s,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='practiceforward-workspace.json';a.click();URL.revokeObjectURL(a.href)}function load(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const n=JSON.parse(t);if(!n||!Array.isArray(n.strategies)||!Array.isArray(n.records)||typeof n.barriers!=='object'||!n.barriers||typeof n.metrics!=='object'||!n.metrics)throw Error();s={...n,step:0};render()}catch{alert('Not a valid workspace file.')}})}
+function render(){const i=s.step;document.getElementById('nav').innerHTML=steps.map((x,j)=>`<button class="${i===j?'active':''}" onclick="go(${j})">${String(j+1).padStart(2,'0')} &nbsp;${x}</button>`).join('');document.getElementById('progress').style.width=(i+1)/steps.length*100+'%';let h=`<div class="eyebrow">Coaching cycle / ${i+1} of 8</div><h2>${steps[i]}</h2>`;
+if(i===0)h+=`<p>A structured process for understanding implementation, collaboratively matching support, and evaluating progress.</p><div class="card"><span class="tag">Core principle</span><h2>Standardize the process.<br>Individualize the support.</h2><p>Start with the context, not a predetermined solution. Use observable evidence and practitioner partnership to select and refine coaching strategies.</p>${select('level','Unit of coaching',['Individual','Team','School','District'])}${field('workspace','Workspace label','e.g., fictional classroom case','text')}<div class="notice">This is an unvalidated decision-support prototype, not a diagnostic instrument. Strategy suggestions are hypotheses, not prescriptions. Use professional judgment and local procedures.</div></div><div class="grid">${[['Understand','Assess context and determinants'],['Match','Choose strategies collaboratively'],['Evaluate','Measure implementation and outcomes'],['Sustain','Adjust support as needs change']].map(x=>`<div class="tile"><strong>${x[0]}</strong><p>${x[1]}</p></div>`).join('')}</div><div class="card noprint"><label>Import a previously exported workspace</label><input type="file" accept="application/json" onchange="load(event)"></div>`;
+if(i===1)h+=`<p>Identify the desired practice, current implementation and practitioner priorities before choosing a solution.</p><div class="card">${field('practice','Target practice','What observable action should occur?')}${field('goal','Desired outcomes','Practitioner and student / system outcomes')}${field('strengths','Strengths and preferences')}${field('baseline','Current implementation evidence','Observation, interview, self-report; distinguish sources')}${field('context','Context and competing demands')}${field('partnership','Partnership and shared expectations','What does the coachee want? What support is welcome?')}</div>`;
+if(i===2)h+=`<p>Use multiple data sources to identify possible barriers and facilitators. Select only those worth investigating.</p><div class="notice">A determinant is not proof of a causal mechanism. Record evidence and alternative explanations.</div><div class="grid">${barriers.map((b,j)=>`<div class="card" style="margin:0"><label class="check"><input type="checkbox" ${s.barriers[j]?.selected?'checked':''} onchange="toggleBarrier(${j},this.checked)"><span>${b[0]}</span></label><p>${b[1]}</p><textarea aria-label="Evidence for ${b[0]}" placeholder="Evidence, facilitators, uncertainties" oninput="bnote(${j},this.value)">${esc(s.barriers[j]?.note)}</textarea></div>`).join('')}</div>`;
+if(i===3){const chosen=barriers.map((b,j)=>({b,j})).filter(x=>s.barriers[x.j]?.selected);h+=`<p>Explore possible supports for selected determinants. Discuss preferences and feasibility before selecting.</p><div class="notice">The mappings below are proposed, not empirically validated matching rules. Preserve the intervention's essential components when adapting.</div>${chosen.length?chosen.map(({b})=>`<div class="card"><h3>${b[0]}</h3>${b[2].map(v=>`<label class="check"><input type="checkbox" ${s.strategies.includes(v)?'checked':''} onchange="toggleStrategy('${v}',this.checked)">${v}</label>`).join('')}</div>`).join(''):'<div class="card">No determinants selected. Return to the previous step or enter an individualized support below.</div>'}<div class="card">${field('other','Additional or alternative strategies')}${field('rationale','Collaborative rationale','Why these strategies? What does the practitioner prefer?')}</div>`}
+if(i===4)h+=`<p>Translate selected supports into a measurable shared plan.</p><div class="card"><h3>Selected supports</h3><p>${esc(s.strategies.join(' · ')||'None selected')}${s.other?' · '+esc(s.other):''}</p>${field('action','Specific action steps')}${field('responsibility','Roles and responsibilities')}${field('schedule','Coaching schedule and intensity')}${field('criterion','Success criteria and measurement plan')}${field('reviewDate','Review date','','date')}${field('adaptation','Agreed adaptations and core components to preserve')}</div>`;
+if(i===5)h+=`<p>Assess distinct implementation outcomes, based on Proctor et al. (2011). Do not average them into a composite score.</p><div class="card">${metrics.map((m,j)=>`<div class="metric"><div><strong>${m[0]}</strong><p>${m[1]}</p><p>Example evidence: ${m[2]}</p><textarea aria-label="${m[0]} evidence" placeholder="Record evidence, measure, date" oninput="metric(${j},'evidence',this.value)">${esc(s.metrics[j]?.evidence)}</textarea></div><select aria-label="${m[0]} status" onchange="metric(${j},'status',this.value)">${['Not assessed','Concern','Emerging','Adequate','Not applicable'].map(v=>`<option ${s.metrics[j]?.status===v?'selected':''}>${v}</option>`).join('')}</select></div>`).join('')}</div><div class="notice">Status labels are qualitative discussion prompts, not validated scores. Cost should be recorded in actual units; high costs are not automatically poor implementation.</div>`;
+if(i===6)h+=`<p>Review data and decide collaboratively whether to maintain, adapt, intensify or reduce support.</p><div class="card"><h3>Progress observation</h3>${field('date','Date','','date')}${field('fidelity','Implementation fidelity','Include denominator and measurement method','text')}${field('outcome','Student or system outcome','Include measure and observation context')}${field('coach','Coaching delivered','Strategies used, dosage, fidelity to coaching process')}<button class="primary" onclick="addRecord()">Add observation</button><div style="overflow:auto"><table class="table"><thead><tr><th>Date</th><th>Implementation</th><th>Outcome</th><th>Coaching</th></tr></thead><tbody>${s.records.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.fidelity)}</td><td>${esc(r.outcome)}</td><td>${esc(r.coach)}</td></tr>`).join('')}</tbody></table></div></div><div class="card">${select('decision','Decision',['Not decided','Maintain support','Adapt strategy','Intensify support','Reduce intensity','Return to assessment'])}${field('decisionWhy','Evidence and shared decision rationale')}${field('sustain','Maintenance plan and re-entry triggers','Periodic probes, staff changes, decreasing fidelity, new needs')}${field('nextReview','Next review date','','date')}</div>`;
+if(i===7){const rows=[['Level',s.level],['Target practice',s.practice],['Goals',s.goal],['Strengths',s.strengths],['Baseline',s.baseline],['Context',s.context],['Partnership',s.partnership],['Determinants',barriers.map((b,j)=>s.barriers[j]?.selected?b[0]+': '+(s.barriers[j].note||'Evidence pending'):'').filter(Boolean).join('\n')],['Strategies',s.strategies.join(', ')],['Additional supports',s.other],['Rationale',s.rationale],['Action steps',s.action],['Responsibilities',s.responsibility],['Schedule',s.schedule],['Success criteria',s.criterion],['Review date',s.reviewDate],['Adaptations',s.adaptation],['Decision',s.decision],['Decision rationale',s.decisionWhy],['Sustainability',s.sustain],['Next review',s.nextReview]];h+=`<p>Review and export a coaching plan. Only use de-identified data.</p><div class="card"><h3>${esc(s.workspace||'Coaching plan')}</h3><table class="table">${rows.map(r=>`<tr><th>${r[0]}</th><td style="white-space:pre-wrap">${esc(r[1]||'Not documented')}</td></tr>`).join('')}</table><h3>Implementation outcomes</h3><table class="table">${metrics.map((m,j)=>`<tr><th>${m[0]}</th><td>${esc(s.metrics[j]?.status||'Not assessed')}<br>${esc(s.metrics[j]?.evidence||'')}</td></tr>`).join('')}</table><h3>Progress observations</h3><table class="table">${s.records.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.fidelity)}</td><td>${esc(r.outcome)}</td><td>${esc(r.coach)}</td></tr>`).join('')}</table></div><div class="card noprint"><button class="primary" onclick="window.print()">Print / save PDF</button> <button class="secondary" onclick="download()">Export editable JSON</button></div><div class="card"><h3>Research foundations</h3><p><a href="https://doi.org/10.3102/0034654318759268">Kraft, Blazar, &amp; Hogan (2018)</a> — causal evidence for teacher coaching; scalability limitations.</p><p><a href="https://doi.org/10.1177/0271121415594925">Snyder, Hemmeter, &amp; Fox (2015)</a> — practice-based coaching, collaborative goals, focused observation, reflection and feedback.</p><p><a href="https://doi.org/10.1186/s13012-015-0242-0">Nilsen (2015)</a> — taxonomy of implementation theories, models and frameworks.</p><p><a href="https://doi.org/10.1007/s10488-010-0319-7">Proctor et al. (2011)</a> — distinct implementation outcomes.</p><p><a href="https://www.pbis.org/topics/coaching">Center on PBIS: Coaching</a> — multilevel technical assistance guidance.</p><p>This prototype integrates these concepts; the combined workflow, barrier mappings, and qualitative ratings have not been validated.</p></div>`}
+main.innerHTML=h+`<div class="actions noprint"><button class="secondary" ${i===0?'disabled':''} onclick="go(${Math.max(0,i-1)})">← Previous</button><button class="secondary" onclick="download()">Save workspace</button>${i<7?`<button class="primary" onclick="go(${i+1})">Continue →</button>`:''}</div>`}render();</script></body></html>
